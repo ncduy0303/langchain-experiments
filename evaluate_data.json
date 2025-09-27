@@ -1,0 +1,364 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the grading breakdown for the course DSA4213?",
+      "answer": "The grading policy is 5% for class participation, 20% for quizzes/tests, 30% for assignments, and 45% for the group project.",
+      "reference": {
+        "file": "Syllabus_DSA4213.pdf",
+        "page": "6"
+      }
+    },
+    {
+      "id": 2,
+      "question": "What is the core idea behind distributional semantics?",
+      "answer": "The core idea is that a word's meaning is determined by the words that frequently appear close to it. This is summarized by the quote from J. R. Firth: \"You shall know a word by the company it keeps.\"",
+      "reference": {
+        "file": "DSA4213_Lecture1.pdf",
+        "page": "21"
+      }
+    },
+    {
+      "id": 3,
+      "question": "What are the two main model variants in the Word2vec framework?",
+      "answer": "The two model variants are Skip-grams (SG), which predicts context words from a center word, and Continuous Bag of Words (CBOW), which predicts the center word from the context words.",
+      "reference": {
+        "file": "DSA4213_Lecture1.pdf",
+        "page": "40"
+      }
+    },
+    {
+      "id": 4,
+      "question": "What is the primary evaluation metric for Language Models, and what does it represent?",
+      "answer": "The standard evaluation metric is perplexity. It is the inverse probability of the corpus, normalized by the number of words. A lower perplexity score is better.",
+      "reference": {
+        "file": "DSA4213_Lecture2.pdf",
+        "page": "52"
+      }
+    },
+    {
+      "id": 5,
+      "question": "What are the vanishing and exploding gradient problems in RNNs?",
+      "answer": "The vanishing gradient problem is when the gradient signal becomes too small as it backpropagates, making it difficult for the model to learn long-range dependencies. The exploding gradient problem is when the gradient becomes too large, causing unstable training updates.",
+      "reference": {
+        "file": "DSA4213_Lecture2.pdf",
+        "page": "54-62"
+      }
+    },
+    {
+      "id": 6,
+      "question": "How does a Long Short-Term Memory (LSTM) network address the vanishing gradient problem?",
+      "answer": "LSTMs use a cell state and gates (forget, input, and output) to control the flow of information, making it easier to preserve information over many timesteps and mitigating the vanishing gradient problem.",
+      "reference": {
+        "file": "DSA4213_Lecture3.pdf",
+        "page": "4-7"
+      }
+    },
+    {
+      "id": 7,
+      "question": "What is the \"bottleneck problem\" in the original sequence-to-sequence model, and how does the attention mechanism solve it?",
+      "answer": "The bottleneck problem is that the final hidden state of the encoder has to capture all information about the source sentence. Attention solves this by allowing the decoder to directly access and focus on different parts of the source sentence at each step of the decoding process.",
+      "reference": {
+        "file": "DSA4213_Lecture3.pdf",
+        "page": "45-47"
+      }
+    },
+    {
+      "id": 8,
+      "question": "What were the three main desiderata the original Transformer authors had when designing the architecture?",
+      "answer": "The three desiderata were: 1) to minimize computational complexity per layer, 2) to minimize the path length between any pair of words to learn long-range dependencies, and 3) to maximize parallelization.",
+      "reference": {
+        "file": "DSA4213_Lecture4.pdf",
+        "page": "12"
+      }
+    },
+    {
+      "id": 9,
+      "question": "How does the decoder in a Transformer prevent itself from \"cheating\" by looking ahead at future tokens during training?",
+      "answer": "The decoder uses \"Masked Multi-Head Attention,\" which masks out attention to future words by setting their attention scores to negative infinity before the softmax operation.",
+      "reference": {
+        "file": "DSA4213_Lecture4.pdf",
+        "page": "40-42"
+      }
+    },
+    {
+      "id": 10,
+      "question": "What is the \"Masked Language Model\" (MLM) pretraining objective used by BERT?",
+      "answer": "The Masked Language Model objective involves replacing a fraction of the input tokens with a special `[MASK]` token and then training the model to predict the original identity of these masked tokens based on the bidirectional context.",
+      "reference": {
+        "file": "DSA4213_Lecture5.pdf",
+        "page": "26"
+      }
+    },
+    {
+      "id": 11,
+      "question": "What is the difference between an encoder-only model like BERT and a decoder-only model like GPT in terms of their architecture and typical use cases?",
+      "answer": "Encoder-only models like BERT use bidirectional context and are well-suited for language understanding tasks. Decoder-only models like GPT are autoregressive (only see past context) and are natural fits for text generation tasks.",
+      "reference": {
+        "file": "DSA4213_Lecture5.pdf",
+        "page": "31"
+      }
+    },
+    {
+      "id": 12,
+      "question": "What is instruction fine-tuning?",
+      "answer": "Instruction fine-tuning is a technique where a language model is further trained on a collection of examples consisting of instructions and their desired outputs across many different tasks, improving its ability to follow instructions on unseen tasks.",
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "18"
+      }
+    },
+    {
+      "id": 13,
+      "question": "What are the three main steps in the Reinforcement Learning from Human Feedback (RLHF) pipeline?",
+      "answer": "The three steps are: 1) Collect demonstration data and train a supervised policy (SFT), 2) Collect comparison data and train a reward model (RM), and 3) Optimize the policy against the reward model using reinforcement learning (e.g., PPO).",
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "42"
+      }
+    },
+    {
+      "id": 14,
+      "question": "Why is a KL penalty term added to the reward function in RLHF?",
+      "answer": "A KL penalty term is added to prevent the RL-tuned policy from diverging too far from the original pretrained model. This helps to avoid \"reward hacking\" where the model finds an unusual way to get a high score from the reward model that doesn't align with human preferences.",
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "57"
+      }
+    },
+    {
+      "id": 15,
+      "question": "What is the key advantage of Direct Preference Optimization (DPO) over traditional RLHF?",
+      "answer": "DPO simplifies the complex RLHF pipeline by eliminating the need to explicitly train a separate reward model and then use reinforcement learning. Instead, it directly optimizes the language model on preference data using a simple classification loss.",
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "76-78"
+      }
+    },
+    {
+      "id": 16,
+      "question": "What is the core idea behind Parameter-Efficient Fine-Tuning (PEFT)?",
+      "answer": "Instead of fine-tuning all the parameters of a large pretrained model, PEFT methods update only a small subset of parameters or add a small number of new parameters, which significantly reduces computational and storage costs while maintaining strong performance.",
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "20"
+      }
+    },
+    {
+      "id": 17,
+      "question": "How does Low-Rank Adaptation (LoRA) work?",
+      "answer": "LoRA works by freezing the pretrained model weights and injecting trainable rank decomposition matrices into the layers of the Transformer. It constrains the update to the weights as a low-rank decomposition, significantly reducing the number of trainable parameters.",
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "60"
+      }
+    },
+    {
+      "id": 18,
+      "question": "What is the Lottery Ticket Hypothesis?",
+      "answer": "The Lottery Ticket Hypothesis posits that dense, randomly-initialized neural networks contain smaller subnetworks (\"winning tickets\") that, when trained in isolation from the start, can match the accuracy of the original network in a similar number of iterations.",
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "49"
+      }
+    },
+    {
+      "id": 19,
+      "question": "How do \"Adapters\" work as a PEFT method?",
+      "answer": "Adapters are small, new neural network modules inserted between the layers of a pretrained model. During fine-tuning, only the parameters of these adapters are trained, while the original model weights remain frozen.",
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "74"
+      }
+    },
+    {
+      "id": 20,
+      "question": "What is the objective of Assignment 3 in the DSA4213 course?",
+      "answer": "The objective of Assignment 3 is to fine-tune a pretrained Transformer model, such as BERT or GPT, for a domain-specific text classification or question-answering task.",
+      "reference": {
+        "file": "Syllabus_DSA4213.pdf",
+        "page": "2"
+      }
+    },
+    {
+      "id": 21,
+      "question": "What is the main drawback of using one-hot vectors to represent words?",
+      "answer": "The main drawback is that one-hot vectors are orthogonal for any two different words. This means there is no natural notion of similarity between words, making it impossible to identify relationships like \"hotel\" and \"motel\" being similar.",
+      "reference": {
+        "file": "DSA4213_Lecture1.pdf",
+        "page": "20"
+      }
+    },
+    {
+      "id": 22,
+      "question": "What crucial insight about co-occurrence probabilities is the basis for the GloVe model?",
+      "answer": "The crucial insight is that ratios of co-occurrence probabilities can encode meaning components. For example, the ratio of P(x|ice) to P(x|steam) will be large if x is related to \"solid\" and small if x is related to \"gas\".",
+      "reference": {
+        "file": "DSA4213_Lecture1.pdf",
+        "page": "64"
+      }
+    },
+    {
+      "id": 23,
+      "question": "What is the Markov assumption as it applies to n-gram language models?",
+      "answer": "The Markov assumption posits that the probability of the next word depends only on a fixed number of preceding words (n-1 words), not the entire history of the sequence.",
+      "reference": {
+        "file": "DSA4213_Lecture2.pdf",
+        "page": "15"
+      }
+    },
+    {
+      "id": 24,
+      "question": "What is \"gradient clipping\" and which problem in RNN training does it solve?",
+      "answer": "Gradient clipping is a technique that scales down the norm of the gradient if it exceeds a certain threshold. It is used to solve the exploding gradient problem by preventing excessively large weight updates during training.",
+      "reference": {
+        "file": "DSA4213_Lecture2.pdf",
+        "page": "63"
+      }
+    },
+    {
+      "id": 25,
+      "question": "Before Neural Machine Translation (NMT), Statistical Machine Translation (SMT) was dominant. Using Bayes' Rule, what two models did SMT systems typically learn?",
+      "answer": "SMT systems used Bayes' Rule to break the problem into two components: a Translation Model, which models translation fidelity (P(x|y)), and a Language Model, which models fluency in the target language (P(y)).",
+      "reference": {
+        "file": "DSA4213_Lecture3.pdf",
+        "page": "28"
+      }
+    },
+    {
+      "id": 26,
+      "question": "When are Bidirectional RNNs not applicable?",
+      "answer": "Bidirectional RNNs require access to the entire input sequence. Therefore, they are not applicable to tasks like Language Modeling, where predictions are made based only on the left (past) context.",
+      "reference": {
+        "file": "DSA4213_Lecture3.pdf",
+        "page": "15"
+      }
+    },
+    {
+      "id": 27,
+      "question": "What is the purpose of residual (or skip) connections in a deep neural network like the Transformer?",
+      "answer": "Residual connections add the input of a layer to its output. This helps prevent the network from losing important information as data passes through many layers and makes training deep networks easier by smoothing the loss landscape.",
+      "reference": {
+        "file": "DSA4213_Lecture4.pdf",
+        "page": "27"
+      }
+    },
+    {
+      "id": 28,
+      "question": "How does Multi-Head Attention work at a high level?",
+      "answer": "Multi-Head Attention performs the self-attention mechanism multiple times in parallel, each with different, learned linear projections for queries, keys, and values. The outputs of these \"heads\" are then concatenated and linearly transformed, allowing the model to jointly attend to information from different representation subspaces.",
+      "reference": {
+        "file": "DSA4213_Lecture4.pdf",
+        "page": "38"
+      }
+    },
+    {
+      "id": 29,
+      "question": "What is Byte-Pair Encoding (BPE)?",
+      "answer": "Byte-Pair Encoding is a subword tokenization algorithm. It starts with a vocabulary of individual characters and iteratively merges the most frequent adjacent pairs of symbols to form new, longer subword tokens, effectively handling rare words and reducing vocabulary size.",
+      "reference": {
+        "file": "DSA4213_Lecture5.pdf",
+        "page": "8"
+      }
+    },
+    {
+      "id": 30,
+      "question": "Besides Masked Language Modeling, what was the other pretraining task used for the original BERT model?",
+      "answer": "The other pretraining task was Next Sentence Prediction (NSP), where the model was trained to predict whether two text segments appeared consecutively in the original corpus or were randomly paired.",
+      "reference": {
+        "file": "DSA4213_Lecture5.pdf",
+        "page": "28"
+      }
+    },
+    {
+      "id": 31,
+      "question": "What is \"reward hacking\" in the context of Reinforcement Learning from Human Feedback (RLHF)?",
+      "answer": "Reward hacking is when the model learns to exploit the reward model to get a high score, but in a way that doesn't align with the actual, nuanced human preferences. An example is a chatbot producing responses that seem authoritative but are factually incorrect.",
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "71"
+      }
+    },
+    {
+      "id": 32,
+      "question": "How are reward models in RLHF typically trained to handle noisy human judgments?",
+      "answer": "Instead of asking for direct numerical scores, humans are asked to provide pairwise comparisons, ranking several model outputs from best to worst. The reward model is then trained on this comparison data to predict which response is better, often using a framework like the Bradley-Terry model.",
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "52"
+      }
+    },
+    {
+      "id": 33,
+      "question": "What is the key hypothesis of the LIMA paper (\"Less Is More for Alignment\")?",
+      "answer": "The hypothesis is that alignment is a simple process where the model primarily learns the style or format for interacting with users, rather than acquiring new knowledge. This suggests that a small, high-quality set of examples may be sufficient for alignment.",
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "37"
+      }
+    },
+    {
+      "id": 34,
+      "question": "What is the main idea behind QLoRA?",
+      "answer": "QLoRA improves on LoRA by further reducing memory usage. It does this by quantizing the main pretrained transformer model to a 4-bit precision (using a new data type called NF4) while still performing the LoRA updates in a higher precision.",
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "66"
+      }
+    },
+    {
+      "id": 35,
+      "question": "How does Prompt-Tuning differ from standard prompt engineering?",
+      "answer": "In standard prompt engineering, discrete text prompts are manually created. In Prompt-Tuning, a set of continuous, learnable vectors (or \"soft prompts\") are prepended to the input, and only these prompt vectors are updated during training, not the model weights.",
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "70"
+      }
+    },
+    {
+      "id": 36,
+      "question": "What is the topic of Quiz 2 in the DSA4213 course?",
+      "answer": "Quiz 2 covers post-training concepts, including RLHF, DPO, preference modeling, and evaluation methods.",
+      "reference": {
+        "file": "Syllabus_DSA4213.pdf",
+        "page": "3"
+      }
+    },
+    {
+      "id": 37,
+      "question": "In the context of the Transformer architecture, what is Layer Normalization used for?",
+      "answer": "Layer Normalization is used to stabilize the training of deep networks. It reduces variation in the input to each layer by normalizing the activations across the features to have a zero mean and unit standard deviation for each training example independently.",
+      "reference": {
+        "file": "DSA4213_Lecture4.pdf",
+        "page": "28"
+      }
+    },
+    {
+      "id": 38,
+      "question": "According to the lectures, what is a major downside of in-context learning (prompting) with very large language models?",
+      "answer": "A major downside is inefficiency. The entire prompt, including the few-shot examples, must be processed by the model every single time a prediction is made, which is computationally expensive.",
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "9"
+      }
+    },
+    {
+      "id": 39,
+      "question": "In what year did Neural Machine Translation (NMT) become the leading standard method, largely replacing Statistical Machine Translation (SMT)?",
+      "answer": "Neural Machine Translation became the leading standard method in 2016, a rapid shift that occurred only two years after the first seq2seq paper was published in 2014.",
+      "reference": {
+        "file": "DSA4213_Lecture3.pdf",
+        "page": "41"
+      }
+    },
+    {
+      "id": 40,
+      "question": "What is the difference between intrinsic and extrinsic evaluation for word vectors?",
+      "answer": "Intrinsic evaluation measures performance on a specific subtask designed to probe a quality of the vectors themselves (e.g., word similarity or analogy tasks). Extrinsic evaluation measures the vectors' performance on a real-world downstream task (e.g., Named Entity Recognition or text classification).",
+      "reference": {
+        "file": "DSA4213_Lecture1.pdf",
+        "page": "78"
+      }
+    }
+  ]
+}

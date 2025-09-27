@@ -1,0 +1,736 @@
+{
+  "metadata": {
+    "total_questions": 40,
+    "evaluation_timestamp": "2025-09-28T02:53:42.631642",
+    "rag_model": "gpt-5-nano",
+    "evaluation_model": "gpt-5-nano"
+  },
+  "summary": {
+    "correct_answers": 36,
+    "total_questions": 40,
+    "accuracy": 0.9,
+    "accuracy_percentage": "90.0%"
+  },
+  "detailed_results": [
+    {
+      "question_id": 1,
+      "question": "What is the grading breakdown for the course DSA4213?",
+      "expected_answer": "The grading policy is 5% for class participation, 20% for quizzes/tests, 30% for assignments, and 45% for the group project.",
+      "generated_answer": "The grading breakdown for DSA4213 is: Class participation 5%; Quizzes/Tests 20%; Assignments 30%; Project/Group Project 45% (10% proposal report; 25% final report; 10% presentation).",
+      "correctness": true,
+      "explanation": "The generated answer preserves the exact four categories and percentages from the expected answer (class participation 5%, quizzes/tests 20%, assignments 30%, group project 45%). It additionally provides a granular breakdown of the group project into proposal report (10%), final report (25%), and presentation (10%). This extra detail is not contradictory and simply offers more detail; thus the answer is effectively correct and complete with respect to the asked question.",
+      "sources": [
+        "data/DSA4213_Lecture1.pdf:4:0",
+        "data/DSA4213_Lecture1.pdf:88:0",
+        "data/DSA4213_Lecture4.pdf:41:0",
+        "data/DSA4213_Lecture6.pdf:0:0"
+      ],
+      "reference": {
+        "file": "Syllabus_DSA4213.pdf",
+        "page": "6"
+      }
+    },
+    {
+      "question_id": 2,
+      "question": "What is the core idea behind distributional semantics?",
+      "expected_answer": "The core idea is that a word's meaning is determined by the words that frequently appear close to it. This is summarized by the quote from J. R. Firth: \"You shall know a word by the company it keeps.\"",
+      "generated_answer": "Distributional semantics claims that a word’s meaning is determined by the words that frequently appear near it in text. It represents words by their context—typically the nearby words within a fixed-size window—and builds vector representations from co-occurrence statistics so that words with similar contexts have similar meanings.",
+      "correctness": true,
+      "explanation": "The generated answer accurately captures the core idea of distributional semantics: a word’s meaning arises from the surrounding words (its context) and co-occurrence statistics. It mentions using nearby words within a window and constructing vector representations so that words with similar contexts have similar meanings. This aligns with the expected core idea (you know a word by the company it keeps) and is both complete and clear.",
+      "sources": [
+        "data/DSA4213_Lecture1.pdf:20:0",
+        "data/DSA4213_Lecture1.pdf:21:0",
+        "data/DSA4213_Lecture1.pdf:57:0",
+        "data/DSA4213_Lecture1.pdf:63:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture1.pdf",
+        "page": "21"
+      }
+    },
+    {
+      "question_id": 3,
+      "question": "What are the two main model variants in the Word2vec framework?",
+      "expected_answer": "The two model variants are Skip-grams (SG), which predicts context words from a center word, and Continuous Bag of Words (CBOW), which predicts the center word from the context words.",
+      "generated_answer": "The two main variants are Skip-gram (SG), which predicts context words from a center word, and Continuous Bag of Words (CBOW), which predicts the center word from its context words.",
+      "correctness": true,
+      "explanation": "The generated answer correctly identifies both Word2Vec variants: Skip-gram (SG) predicts context words from a center word, and Continuous Bag of Words (CBOW) predicts the center word from its context words. The wording is semantically equivalent to the expected answer and there are no missing or incorrect details.",
+      "sources": [
+        "data/DSA4213_Lecture1.pdf:39:0",
+        "data/DSA4213_Lecture1.pdf:40:0",
+        "data/DSA4213_Lecture1.pdf:24:0",
+        "data/DSA4213_Lecture1.pdf:28:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture1.pdf",
+        "page": "40"
+      }
+    },
+    {
+      "question_id": 4,
+      "question": "What is the primary evaluation metric for Language Models, and what does it represent?",
+      "expected_answer": "The standard evaluation metric is perplexity. It is the inverse probability of the corpus, normalized by the number of words. A lower perplexity score is better.",
+      "generated_answer": "The primary evaluation metric is perplexity. Perplexity measures how well the model predicts a sequence by computing the inverse probability of the observed corpus under the model, normalized by the number of words. It equals exp(J(θ)), the exponential of the cross-entropy loss; lower perplexity indicates better performance.",
+      "correctness": true,
+      "explanation": "The generated answer correctly states that perplexity is the primary evaluation metric for language models. It describes perplexity as the inverse probability of the observed corpus under the model, normalized by the number of words, which matches the standard definition P(w1...wN)^{-1/N}. It also notes that perplexity equals exp(J(θ)) where J(θ) is the cross-entropy loss (i.e., the exponentiation of the average negative log-likelihood), and that lower perplexity indicates better performance. These points align with the expected answer.",
+      "sources": [
+        "data/DSA4213_Lecture2.pdf:51:0",
+        "data/DSA4213_Lecture2.pdf:65:0",
+        "data/DSA4213_Lecture2.pdf:66:0",
+        "data/DSA4213_Lecture2.pdf:67:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture2.pdf",
+        "page": "52"
+      }
+    },
+    {
+      "question_id": 5,
+      "question": "What are the vanishing and exploding gradient problems in RNNs?",
+      "expected_answer": "The vanishing gradient problem is when the gradient signal becomes too small as it backpropagates, making it difficult for the model to learn long-range dependencies. The exploding gradient problem is when the gradient becomes too large, causing unstable training updates.",
+      "generated_answer": "- Vanishing gradients: backpropagated gradients shrink toward zero as they pass through many time steps, making long-range dependencies hard to learn.  \n- Exploding gradients: gradients grow uncontrollably large, causing unstable updates during training.  \n- In RNNs this is especially severe because the same weight matrix is multiplied repeatedly over time, though vanishing/exploding gradients can affect very deep networks in general.",
+      "correctness": true,
+      "explanation": "The generated answer accurately describes both problems: vanishing gradients shrink toward zero as they backpropagate through many time steps, making long-range dependencies hard to learn; exploding gradients grow uncontrollably large, causing unstable updates. It correctly notes that these issues are especially severe in RNNs because the same weight matrix is multiplied repeatedly over time, and it also acknowledges that these problems can occur in very deep networks in general. This aligns with the expected answer and adds relevant, correct context without introducing false statements.",
+      "sources": [
+        "data/DSA4213_Lecture2.pdf:53:0",
+        "data/DSA4213_Lecture3.pdf:9:0",
+        "data/DSA4213_Lecture3.pdf:7:0",
+        "data/DSA4213_Lecture3.pdf:8:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture2.pdf",
+        "page": "54-62"
+      }
+    },
+    {
+      "question_id": 6,
+      "question": "How does a Long Short-Term Memory (LSTM) network address the vanishing gradient problem?",
+      "expected_answer": "LSTMs use a cell state and gates (forget, input, and output) to control the flow of information, making it easier to preserve information over many timesteps and mitigating the vanishing gradient problem.",
+      "generated_answer": "- LSTMs address vanishing gradients by introducing a memory cell with gates that regulate information flow across time. \n- The forget gate can keep the cell state intact (e.g., forget gate = 1 and input gate = 0), allowing gradients to flow with little attenuation over many timesteps. \n- This creates a near-linear pass-through path for error signals, enabling learning of long-range dependencies without suffering from vanishing gradients.",
+      "correctness": true,
+      "explanation": "The generated answer correctly states that LSTMs use a memory cell and gating mechanisms to regulate information flow over time, which helps preserve gradients. The example given (forget gate near 1 and input gate near 0) accurately describes how the cell state can be preserved with little gradient attenuation, creating a near-linear pass-through for error signals and enabling learning of long-range dependencies. While it doesn’t explicitly dissect all gates (e.g., the explicit role of the output gate), the core mechanism and its relation to mitigating vanishing gradients are correctly captured and align with the expected explanation.",
+      "sources": [
+        "data/DSA4213_Lecture3.pdf:6:0",
+        "data/DSA4213_Lecture2.pdf:63:0",
+        "data/DSA4213_Lecture3.pdf:7:0",
+        "data/DSA4213_Lecture3.pdf:8:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture3.pdf",
+        "page": "4-7"
+      }
+    },
+    {
+      "question_id": 7,
+      "question": "What is the \"bottleneck problem\" in the original sequence-to-sequence model, and how does the attention mechanism solve it?",
+      "expected_answer": "The bottleneck problem is that the final hidden state of the encoder has to capture all information about the source sentence. Attention solves this by allowing the decoder to directly access and focus on different parts of the source sentence at each step of the decoding process.",
+      "generated_answer": "The bottleneck problem is that the encoder compresses the whole source sequence into a single fixed-length vector, which can lose information and hinder decoding. Attention solves this by giving the decoder a direct connection to the encoder and letting it focus on a particular part of the source at each decoding step. The decoder uses a context vector (weighted sum of encoder states) to generate the next output, removing the rigid bottleneck.",
+      "correctness": true,
+      "explanation": "The generated answer correctly identifies the bottleneck as the encoder compressing the whole source sequence into a single fixed-length representation, which can lose information. It also accurately explains that attention solves this by giving the decoder access to encoder states and allowing it to focus on different parts of the source at each decoding step, using a context vector (weighted sum of encoder states). This aligns with the expected answer and covers the key points (per-step focus and avoidance of a single fixed bottleneck).",
+      "sources": [
+        "data/DSA4213_Lecture3.pdf:44:0",
+        "data/DSA4213_Lecture3.pdf:45:0",
+        "data/DSA4213_Lecture3.pdf:46:0",
+        "data/DSA4213_Lecture3.pdf:47:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture3.pdf",
+        "page": "45-47"
+      }
+    },
+    {
+      "question_id": 8,
+      "question": "What were the three main desiderata the original Transformer authors had when designing the architecture?",
+      "expected_answer": "The three desiderata were: 1) to minimize computational complexity per layer, 2) to minimize the path length between any pair of words to learn long-range dependencies, and 3) to maximize parallelization.",
+      "generated_answer": "They aimed to: \n- minimize (or not increase) computational complexity per layer, \n- minimize the path length between any pair of words to facilitate learning long-range dependencies, and \n- maximize the amount of computation that can be parallelized.",
+      "correctness": true,
+      "explanation": "The generated answer matches all three of the original desiderata: (1) minimize (or not increase) per-layer computational complexity, (2) minimize the path length between any pair of words to learn long-range dependencies, and (3) maximize parallelization (stated as maximizing the amount of computation that can be parallelized). The wording is slightly rephrased but conveys the same meaning as the expected answer.",
+      "sources": [
+        "data/DSA4213_Lecture4.pdf:11:0",
+        "data/DSA4213_Lecture4.pdf:48:0",
+        "data/DSA4213_Lecture4.pdf:16:0",
+        "data/DSA4213_Lecture4.pdf:9:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture4.pdf",
+        "page": "12"
+      }
+    },
+    {
+      "question_id": 9,
+      "question": "How does the decoder in a Transformer prevent itself from \"cheating\" by looking ahead at future tokens during training?",
+      "expected_answer": "The decoder uses \"Masked Multi-Head Attention,\" which masks out attention to future words by setting their attention scores to negative infinity before the softmax operation.",
+      "generated_answer": "- It uses masked multi-head self-attention to hide future tokens from the model. \n- At each position t, attention is restricted to positions up to t (future positions are masked), so the model cannot attend to or “see” future words. \n- This masking enforces autoregressive generation during training, with gradients propagating through the rest of the network.",
+      "correctness": true,
+      "explanation": "The generated answer correctly describes the mechanism: the decoder uses masked multi-head self-attention to hide future tokens, restricting attention at each position t to previous (and current) positions, which prevents looking ahead. This enforces autoregressive generation during training and implies the standard backpropagation of gradients through the network. While it does not explicitly state that attention scores to future tokens are set to -inf before the softmax, that is the usual implementation detail of masked attention; the described mechanism conveys the same core idea and is semantically correct and complete for the question.",
+      "sources": [
+        "data/DSA4213_Lecture4.pdf:39:0",
+        "data/DSA4213_Lecture4.pdf:40:0",
+        "data/DSA4213_Lecture5.pdf:47:0",
+        "data/DSA4213_Lecture5.pdf:42:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture4.pdf",
+        "page": "40-42"
+      }
+    },
+    {
+      "question_id": 10,
+      "question": "What is the \"Masked Language Model\" (MLM) pretraining objective used by BERT?",
+      "expected_answer": "The Masked Language Model objective involves replacing a fraction of the input tokens with a special `[MASK]` token and then training the model to predict the original identity of these masked tokens based on the bidirectional context.",
+      "generated_answer": "- The Masked Language Model objective masks about 15% of input tokens and trains the model to predict the original tokens at those positions from the surrounding context. \n- Of the chosen tokens, 80% are replaced with [MASK], 10% with a random token, and 10% are left unchanged (but still predicted). \n- No masks are used during fine-tuning.",
+      "correctness": true,
+      "explanation": "The generated answer accurately reflects the standard BERT MLM pretraining objective. It states that about 15% of input tokens are selected for prediction and details the replacement strategy: 80% replaced with [MASK], 10% with a random token, and 10% left unchanged. It notes that the model predicts the original tokens from the surrounding/bidirectional context. It also correctly notes that no masking is used during fine-tuning. Overall, all key facts align with the expected description.",
+      "sources": [
+        "data/DSA4213_Lecture5.pdf:26:0",
+        "data/DSA4213_Lecture5.pdf:24:0",
+        "data/DSA4213_Lecture5.pdf:25:0",
+        "data/DSA4213_Lecture5.pdf:28:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture5.pdf",
+        "page": "26"
+      }
+    },
+    {
+      "question_id": 11,
+      "question": "What is the difference between an encoder-only model like BERT and a decoder-only model like GPT in terms of their architecture and typical use cases?",
+      "expected_answer": "Encoder-only models like BERT use bidirectional context and are well-suited for language understanding tasks. Decoder-only models like GPT are autoregressive (only see past context) and are natural fits for text generation tasks.",
+      "generated_answer": "- BERT is an encoder-only Transformer (bidirectional) that produces contextual representations of the input for downstream understanding tasks and fine-tuning (e.g., classification, QA). \n- GPT is a decoder-only Transformer that is autoregressive, designed to generate text and perform language-modeling or sequence-generation tasks. \n- In short, encoders excel at understanding, while decoders excel at generation; encoders don’t naturally support autoregressive text generation, whereas decoders are built for it.",
+      "correctness": true,
+      "explanation": "The generated answer accurately reflects the expected distinctions: BERT is an encoder-only Transformer with bidirectional context used for understanding tasks (e.g., classification, QA) and fine-tuning, while GPT is a decoder-only Transformer that is autoregressive and designed for text generation and language modeling. The final summary line also correctly captures the core trade-off: encoders excel at understanding, decoders at generation, with encoders not suited for autoregressive generation and decoders built for it.",
+      "sources": [
+        "data/DSA4213_Lecture5.pdf:28:0",
+        "data/DSA4213_Lecture5.pdf:49:0",
+        "data/DSA4213_Lecture5.pdf:30:0",
+        "data/DSA4213_Lecture5.pdf:50:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture5.pdf",
+        "page": "31"
+      }
+    },
+    {
+      "question_id": 12,
+      "question": "What is instruction fine-tuning?",
+      "expected_answer": "Instruction fine-tuning is a technique where a language model is further trained on a collection of examples consisting of instructions and their desired outputs across many different tasks, improving its ability to follow instructions on unseen tasks.",
+      "generated_answer": "Instruction fine-tuning is the process of fine-tuning a pre-trained model on a large, diverse set of tasks described by natural-language instructions, so the model learns to follow instructions across tasks. It relies on data and model scale, using datasets like Super-NaturalInstructions (over 1.6K tasks, 3M+ examples across classification, tagging, rewriting, translation, QA, etc.). This enables better generalization to new instruction-following tasks without task-specific training.",
+      "correctness": true,
+      "explanation": "The generated answer correctly describes instruction fine-tuning as taking a pre-trained model and further training it on a large, diverse set of tasks that are described by natural-language instructions, with the goal of improving its ability to follow instructions across tasks. It captures the data-centric and scale aspects and reinforces the idea of better generalization to unseen instruction-following tasks. Providing an example dataset (Super-NaturalInstructions) and mentioning various task types is appropriate and helps illustrate the concept. A minor caveat is the phrasing about not requiring any task-specific training (zero-shot) for generalization; while instruction fine-tuning aims to improve zero-shot/few-shot performance on new tasks, the extent of zero-shot capability can vary by model and setup. Overall, the answer aligns well with the expected explanation.",
+      "sources": [
+        "data/DSA4213_Lecture6.pdf:18:0",
+        "data/DSA4213_Lecture6.pdf:39:0",
+        "data/DSA4213_Lecture6.pdf:20:0",
+        "data/DSA4213_Lecture6.pdf:19:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "18"
+      }
+    },
+    {
+      "question_id": 13,
+      "question": "What are the three main steps in the Reinforcement Learning from Human Feedback (RLHF) pipeline?",
+      "expected_answer": "The three steps are: 1) Collect demonstration data and train a supervised policy (SFT), 2) Collect comparison data and train a reward model (RM), and 3) Optimize the policy against the reward model using reinforcement learning (e.g., PPO).",
+      "generated_answer": "- Step 1: Instruction tuning (supervised fine-tuning of the base model on task instructions).\n- Step 2: Train a reward model RM_phi from human comparisons.\n- Step 3: Use reinforcement learning to optimize the LM to maximize the reward (maximize RM_phi under the policy).",
+      "correctness": true,
+      "explanation": "The generated answer captures the three core stages of the RLHF pipeline. Step 1 describes supervised fine-tuning (referred to as instruction tuning here), which is the standard first step where demonstrations or instruction-following data are used to train an initial policy. Step 2 states training a reward model RM_phi from human comparisons, which matches the expected second step. Step 3 describes using reinforcement learning to optimize the policy against the reward model (e.g., PPO), which aligns with the third step. The main nuance is terminology: instruction tuning is a form of supervised fine-tuning on demonstration/instruction data, so it is effectively equivalent to the expected Step 1. Overall, the generated answer is correct and complete.",
+      "sources": [
+        "data/DSA4213_Lecture7.pdf:10:0",
+        "data/DSA4213_Lecture6.pdf:41:0",
+        "data/DSA4213_Lecture7.pdf:35:0",
+        "data/DSA4213_Lecture7.pdf:36:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "42"
+      }
+    },
+    {
+      "question_id": 14,
+      "question": "Why is a KL penalty term added to the reward function in RLHF?",
+      "expected_answer": "A KL penalty term is added to prevent the RL-tuned policy from diverging too far from the original pretrained model. This helps to avoid \"reward hacking\" where the model finds an unusual way to get a high score from the reward model that doesn't align with human preferences.",
+      "generated_answer": "- The KL penalty discourages the learned policy p_RLθ(by|x) from drifting too far from the pretrained policy p_PT(by|x). \n- It acts as a regularizer because the reward signal can be imperfect and the optimization can diverge or overfit. \n- In expectation, the penalty is the KL divergence between p_RLθ and p_PT, helping stabilize RLHF training.",
+      "correctness": true,
+      "explanation": "The generated answer correctly states that the KL penalty discourages the RL policy from drifting away from the pretrained policy and acts as a regularizer to cope with imperfect reward signals, helping to stabilize RLHF training. It also notes that the penalty is the KL divergence between the RL policy and the pretrained policy. While it doesn’t explicitly mention 'reward hacking,' preventing large deviations from the trusted pretrained policy is the primary mechanism to avoid misalignment with human preferences, which addresses the same underlying risk.",
+      "sources": [
+        "data/DSA4213_Lecture6.pdf:55:0",
+        "data/DSA4213_Lecture6.pdf:56:0",
+        "data/DSA4213_Lecture7.pdf:37:0",
+        "data/DSA4213_Lecture7.pdf:38:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "57"
+      }
+    },
+    {
+      "question_id": 15,
+      "question": "What is the key advantage of Direct Preference Optimization (DPO) over traditional RLHF?",
+      "expected_answer": "DPO simplifies the complex RLHF pipeline by eliminating the need to explicitly train a separate reward model and then use reinforcement learning. Instead, it directly optimizes the language model on preference data using a simple classification loss.",
+      "generated_answer": "DPO is simpler and effective: it optimizes the LM parameters directly on preference data via a binary-classification formulation. It avoids training an explicit reward model and does not rely on online data, unlike RLHF.",
+      "correctness": true,
+      "explanation": "The generated answer captures the key advantage: DPO directly optimizes the language model on preference data using a simple binary-classification loss, eliminating the need to train a separate reward model and then apply reinforcement learning. This aligns with the expected answer. The generated response additionally notes that it does not rely on online data, which is a plausible complement (DPO typically operates on offline preference data) and does not contradict the core point. Overall, the core facts and reasoning are correct and the answer is clear and relevant.",
+      "sources": [
+        "data/DSA4213_Lecture6.pdf:76:0",
+        "data/DSA4213_Lecture7.pdf:57:0",
+        "data/DSA4213_Lecture6.pdf:75:0",
+        "data/DSA4213_Lecture6.pdf:81:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "76-78"
+      }
+    },
+    {
+      "question_id": 16,
+      "question": "What is the core idea behind Parameter-Efficient Fine-Tuning (PEFT)?",
+      "expected_answer": "Instead of fine-tuning all the parameters of a large pretrained model, PEFT methods update only a small subset of parameters or add a small number of new parameters, which significantly reduces computational and storage costs while maintaining strong performance.",
+      "generated_answer": "PEFT aims to match full fine-tuning performance by training only a small set of extra, lightweight parameters while keeping the pretrained weights frozen. Examples like prefix-tuning and prompt tuning add a trainable prefix or prompts and freeze the rest of the model. This makes fine-tuning memory-efficient, reduces overfitting, and allows modular/compositional adaptation.",
+      "correctness": true,
+      "explanation": "The generated answer accurately captures the core idea of PEFT: only a small subset of parameters is trained (or a small number of new parameters is added) while the rest of the pretrained weights are kept frozen. It provides correct examples (prefix-tuning and prompt tuning) and notes benefits such as memory efficiency, reduced overfitting, and modular/adaptive capabilities. It also mentions that this approach aims to maintain strong performance, which aligns with the expected goal of achieving comparable results with far fewer trainable parameters. A minor nuance is that the claim of always matching full fine-tuning performance can be optimistic; the intended aim is typically to achieve comparable performance rather than guaranteed equality. Overall, the answer is semantically correct and relevant to the core idea. ",
+      "sources": [
+        "data/DSA4213_Lecture8.pdf:19:0",
+        "data/DSA4213_Lecture8.pdf:18:0",
+        "data/DSA4213_Lecture5.pdf:33:0",
+        "data/DSA4213_Lecture5.pdf:34:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "20"
+      }
+    },
+    {
+      "question_id": 17,
+      "question": "How does Low-Rank Adaptation (LoRA) work?",
+      "expected_answer": "LoRA works by freezing the pretrained model weights and injecting trainable rank decomposition matrices into the layers of the Transformer. It constrains the update to the weights as a low-rank decomposition, significantly reducing the number of trainable parameters.",
+      "generated_answer": "- LoRA adds task-specific, low-rank updates to the pretrained weights: the update Δφ is parameterized by a small set Θ, so |Θ| ≪ |φ0|, and the full weight becomes W = W0 + ΔW with ΔW = B A (low-rank).  \n- Training optimizes Θ (i.e., Δφ(Θ)) while keeping the original weights fixed, so adaptation is efficient and often applied to self-attention modules.  \n- At inference or when switching tasks, you can recover W0 by removing BA and replace it with a different B′A′ for a new Θ, incurring no extra inference latency.",
+      "correctness": true,
+      "explanation": "The generated answer correctly describes the core idea of LoRA: (1) freeze the pretrained weights and inject trainable low-rank updates ΔW = B A parameterized by a small Θ, so the full weight is W = W0 + ΔW with ΔW being low-rank; (2) train only Θ while keeping W0 fixed, enabling efficient adaptation (often applied to self-attention); (3) you can swap to new Θ (i.e., new B A) for new tasks, effectively recovering W0 when adapters are disabled. A minor nuance: there is typically some, though small, additional inference cost due to computing the ΔW term, so it is not truly zero-latency. Nevertheless, the overall description semantically matches the expected answer.",
+      "sources": [
+        "data/DSA4213_Lecture8.pdf:62:0",
+        "data/DSA4213_Lecture8.pdf:60:0",
+        "data/DSA4213_Lecture8.pdf:57:0",
+        "data/DSA4213_Lecture8.pdf:56:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "60"
+      }
+    },
+    {
+      "question_id": 18,
+      "question": "What is the Lottery Ticket Hypothesis?",
+      "expected_answer": "The Lottery Ticket Hypothesis posits that dense, randomly-initialized neural networks contain smaller subnetworks (\"winning tickets\") that, when trained in isolation from the start, can match the accuracy of the original network in a similar number of iterations.",
+      "generated_answer": "The lottery ticket hypothesis states that dense, randomly initialized networks contain sparse subnetworks (“winning tickets”) that, when trained in isolation from their initial weights, can achieve test accuracy comparable to the full network in a similar number of training iterations. This has been verified in reinforcement learning, natural language processing, and larger computer vision models. In pre-trained models like BERT, these winning tickets are found with high sparsity (roughly 40%–90%), and subnetworks trained on a general task (e.g., masked language modeling) transfer best.",
+      "correctness": true,
+      "explanation": "The generated answer accurately conveys the core idea of the Lottery Ticket Hypothesis: dense, randomly initialized networks contain sparse subnetworks (winning tickets) that, when trained from their initial weights (i.e., from the start), can achieve comparable accuracy to the full network in a similar number of training iterations. It adds plausible extensions (cross-domain verifications and specifics about sparsity in modern models like BERT), which are not required by the core definition but do not contradict it. Overall, the answer is correct and reasonably complete with some extra context.",
+      "sources": [
+        "data/DSA4213_Lecture8.pdf:49:0",
+        "data/DSA4213_Lecture8.pdf:50:0",
+        "data/DSA4213_Lecture8.pdf:51:0",
+        "data/DSA4213_Lecture8.pdf:48:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "49"
+      }
+    },
+    {
+      "question_id": 19,
+      "question": "How do \"Adapters\" work as a PEFT method?",
+      "expected_answer": "Adapters are small, new neural network modules inserted between the layers of a pretrained model. During fine-tuning, only the parameters of these adapters are trained, while the original model weights remain frozen.",
+      "generated_answer": "Adapters are small trainable modules (task-specific computations) inserted into each layer of a pretrained model. The base model is frozen and only the adapters are trained, making PEFT parameter-efficient. A routing mechanism decides which adapters to use at each layer and an aggregation step combines the adapter outputs with the layer’s activations, typically via a residual connection.",
+      "correctness": true,
+      "explanation": "The generated answer correctly describes Adapters as small trainable modules inserted between layers of a pretrained model, with the base model frozen and only the adapters trained (PEFT). It also mentions that adapter outputs are integrated with the layer activations via a residual connection, which is a common integration pattern. The statement about a routing mechanism to select adapters represents a variant used in some adapter designs (e.g., routing or mixture-of-adapters) but is not required for all adapter-based PEFT methods. Overall, the answer covers the core concepts and is semantically accurate.",
+      "sources": [
+        "data/DSA4213_Lecture8.pdf:30:0",
+        "data/DSA4213_Lecture8.pdf:71:0",
+        "data/DSA4213_Lecture8.pdf:39:0",
+        "data/DSA4213_Lecture8.pdf:2:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "74"
+      }
+    },
+    {
+      "question_id": 20,
+      "question": "What is the objective of Assignment 3 in the DSA4213 course?",
+      "expected_answer": "The objective of Assignment 3 is to fine-tune a pretrained Transformer model, such as BERT or GPT, for a domain-specific text classification or question-answering task.",
+      "generated_answer": "The objective of Assignment 3 is to produce an individual report (PDF with embedded figures and a code appendix) that explains the algorithm, documents data preprocessing, presents model training with visualizations, and provides a comparison and analysis of the results.",
+      "correctness": false,
+      "explanation": "The expected objective is to fine-tune a pretrained Transformer model (e.g., BERT or GPT) for a domain-specific text classification or question-answering task. The generated answer instead describes delivering an individual report with figures, a code appendix, algorithm documentation, data preprocessing, training visuals, and result analysis—i.e., deliverables and evaluation content—not the stated objective of fine-tuning a Transformer for a specific task. While it mentions model training and preprocessing, it does not specify the core assignment goal (domain-specific classification or QA with a pretrained Transformer).",
+      "sources": [
+        "data/DSA4213_Lecture1.pdf:88:0",
+        "data/DSA4213_Lecture7.pdf:61:0",
+        "data/DSA4213_Lecture1.pdf:4:0",
+        "data/DSA4213_Lecture6.pdf:80:0"
+      ],
+      "reference": {
+        "file": "Syllabus_DSA4213.pdf",
+        "page": "2"
+      }
+    },
+    {
+      "question_id": 21,
+      "question": "What is the main drawback of using one-hot vectors to represent words?",
+      "expected_answer": "The main drawback is that one-hot vectors are orthogonal for any two different words. This means there is no natural notion of similarity between words, making it impossible to identify relationships like \"hotel\" and \"motel\" being similar.",
+      "generated_answer": "The main drawback is that one-hot vectors have no natural notion of similarity between words; different words are orthogonal, so semantic relationships and similarities cannot be captured.",
+      "correctness": true,
+      "explanation": "The generated answer accurately captures the main drawback: one-hot vectors have no natural notion of similarity between words, since different words are orthogonal, so semantic relationships and similarities cannot be captured. This matches the expected answer's core idea (orthogonality and lack of word similarity) and conveys the same concept, even without restating the exact example.",
+      "sources": [
+        "data/DSA4213_Lecture1.pdf:17:0",
+        "data/DSA4213_Lecture1.pdf:18:0",
+        "data/DSA4213_Lecture1.pdf:19:0",
+        "data/DSA4213_Lecture1.pdf:54:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture1.pdf",
+        "page": "20"
+      }
+    },
+    {
+      "question_id": 22,
+      "question": "What crucial insight about co-occurrence probabilities is the basis for the GloVe model?",
+      "expected_answer": "The crucial insight is that ratios of co-occurrence probabilities can encode meaning components. For example, the ratio of P(x|ice) to P(x|steam) will be large if x is related to \"solid\" and small if x is related to \"gas\".",
+      "generated_answer": "Ratios of co-occurrence probabilities encode meaning components. Glove captures these ratios as linear (logarithmic) relationships in the word vector space, e.g., w_i^T w_j ≈ log P(i|j) and vector differences mirror log P(x|a) / P(x|b).",
+      "correctness": true,
+      "explanation": "The generated answer captures the core idea: ratios of co-occurrence statistics encode semantic meaning, which is the basis the expected answer highlights. It also notes that these ratios are represented through log-based relationships in the vector space, and that vector operations (differences) reflect log-ratio information, aligning with how GloVe encodes co-occurrence data. A minor technical nuance: in the standard GloVe formulation the model approximates the log of co-occurrence counts (X_{ij}) (plus biases) rather than directly log P(i|j); log P(i|j) differs by a context-specific constant. Nonetheless, the essential concept is correct and the generated answer is semantically aligned with the expected answer.",
+      "sources": [
+        "data/DSA4213_Lecture1.pdf:65:0",
+        "data/DSA4213_Lecture1.pdf:54:0",
+        "data/DSA4213_Lecture1.pdf:64:0",
+        "data/DSA4213_Lecture1.pdf:95:1"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture1.pdf",
+        "page": "64"
+      }
+    },
+    {
+      "question_id": 23,
+      "question": "What is the Markov assumption as it applies to n-gram language models?",
+      "expected_answer": "The Markov assumption posits that the probability of the next word depends only on a fixed number of preceding words (n-1 words), not the entire history of the sequence.",
+      "generated_answer": "The Markov assumption for n-gram language models says the next word x(t+1) depends only on the previous n−1 words, not the entire history. Equivalently, P(x(t+1) | x(t), ..., x(1)) = P(x(t+1) | x(t), ..., x(t−n+2)). This enables estimating the next-word probability from counts: P(x(t+1) | x(t), ..., x(t−n+2)) ≈ count(x(t+1), x(t), ..., x(t−n+2)) / count(x(t), ..., x(t−n+2)).",
+      "correctness": true,
+      "explanation": "The generated answer correctly states the Markov assumption for n-gram models: the next word depends only on the previous n−1 words, not the full history. It expresses the Markov property as P(w_{t+1} | history) = P(w_{t+1} | last n−1 words) and shows how to estimate P(w|context) from counts, which is standard for n-gram models. The only minor note is the left-hand side in the conditional equality uses the full history notation, but the idea is that the distribution given the full history equals the distribution given just the last n−1 words; overall the answer is accurate and complete.",
+      "sources": [
+        "data/DSA4213_Lecture2.pdf:14:0",
+        "data/DSA4213_Lecture2.pdf:15:0",
+        "data/DSA4213_Lecture2.pdf:12:0",
+        "data/DSA4213_Lecture2.pdf:13:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture2.pdf",
+        "page": "15"
+      }
+    },
+    {
+      "question_id": 24,
+      "question": "What is \"gradient clipping\" and which problem in RNN training does it solve?",
+      "expected_answer": "Gradient clipping is a technique that scales down the norm of the gradient if it exceeds a certain threshold. It is used to solve the exploding gradient problem by preventing excessively large weight updates during training.",
+      "generated_answer": "Gradient clipping is capping the gradient norm; if the gradient norm exceeds a threshold, the gradient is scaled down before the update. It addresses the exploding gradient problem that can occur during RNN training (and in deep nets), keeping updates at a reasonable size.",
+      "correctness": true,
+      "explanation": "The generated answer correctly defines gradient clipping as capping (scaling down) the gradient norm when it exceeds a threshold and identifies the exploding gradient problem in RNN training as the issue it addresses. It also notes that this technique can apply to deep nets, which is accurate contextually. Overall, it matches the expected answer in mechanism and purpose, with only a minor optional generalization.",
+      "sources": [
+        "data/DSA4213_Lecture2.pdf:62:0",
+        "data/DSA4213_Lecture3.pdf:7:0",
+        "data/DSA4213_Lecture3.pdf:8:0",
+        "data/DSA4213_Lecture3.pdf:9:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture2.pdf",
+        "page": "63"
+      }
+    },
+    {
+      "question_id": 25,
+      "question": "Before Neural Machine Translation (NMT), Statistical Machine Translation (SMT) was dominant. Using Bayes' Rule, what two models did SMT systems typically learn?",
+      "expected_answer": "SMT systems used Bayes' Rule to break the problem into two components: a Translation Model, which models translation fidelity (P(x|y)), and a Language Model, which models fluency in the target language (P(y)).",
+      "generated_answer": "They learned a translation model P(x|y) and a language model P(y) (i.e., translation model and target-language model). Under Bayes’ rule, P(y|x) ∝ P(x|y) P(y).",
+      "correctness": true,
+      "explanation": "Correct. The SMT approach decomposed the problem into a translation model P(x|y) that assesses how well the target sentence y translates to the source x, and a language model P(y) that measures fluency in the target language. The generated answer also correctly states the Bayes decomposition P(y|x) ∝ P(x|y) P(y), which matches the expected explanation.",
+      "sources": [
+        "data/DSA4213_Lecture3.pdf:26:0",
+        "data/DSA4213_Lecture3.pdf:27:0",
+        "data/DSA4213_Lecture3.pdf:36:0",
+        "data/DSA4213_Lecture3.pdf:37:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture3.pdf",
+        "page": "28"
+      }
+    },
+    {
+      "question_id": 26,
+      "question": "When are Bidirectional RNNs not applicable?",
+      "expected_answer": "Bidirectional RNNs require access to the entire input sequence. Therefore, they are not applicable to tasks like Language Modeling, where predictions are made based only on the left (past) context.",
+      "generated_answer": "Bidirectional RNNs are not applicable to language modeling, because LM provides only left-context and you don’t have access to the full input sequence. They require access to the entire input sequence to be useful.",
+      "correctness": true,
+      "explanation": "The generated answer correctly states that bidirectional RNNs are not applicable to language modeling because language models rely on left/past context and do not have access to the full input sequence. It also conveys the key reason: bidirectional models require the full sequence to utilize both directions. The example and reasoning align with the expected answer, making the response correct and complete for the question.",
+      "sources": [
+        "data/DSA4213_Lecture3.pdf:14:0",
+        "data/DSA4213_Lecture3.pdf:15:0",
+        "data/DSA4213_Lecture3.pdf:16:0",
+        "data/DSA4213_Lecture3.pdf:10:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture3.pdf",
+        "page": "15"
+      }
+    },
+    {
+      "question_id": 27,
+      "question": "What is the purpose of residual (or skip) connections in a deep neural network like the Transformer?",
+      "expected_answer": "Residual connections add the input of a layer to its output. This helps prevent the network from losing important information as data passes through many layers and makes training deep networks easier by smoothing the loss landscape.",
+      "generated_answer": "Residual connections let information bypass a layer by adding the input to the layer’s output (xℓ = F(xℓ−1) + xℓ−1). They prevent the network from forgetting or distorting important information as depth increases and improve gradient flow during training. This helps the model learn the identity mapping when needed, making very deep architectures like Transformers easier to train.",
+      "correctness": true,
+      "explanation": "The generated answer accurately describes residual connections: they add the layer input to the layer output (xℓ = F(xℓ−1) + xℓ−1), thereby preserving information across layers and facilitating gradient flow. It also notes that the network can learn the identity mapping, which helps very deep models like Transformers train more easily. This aligns with the expected answer and covers the key purposes (information preservation, easier optimization, and support for deep architectures). While the phrase 'smoothing the loss landscape' is not stated explicitly, improved gradient flow and the ability to preserve information effectively achieve the same outcome. Therefore, the answer is correct and complete.",
+      "sources": [
+        "data/DSA4213_Lecture4.pdf:26:0",
+        "data/DSA4213_Lecture4.pdf:11:0",
+        "data/DSA4213_Lecture4.pdf:25:0",
+        "data/DSA4213_Lecture4.pdf:13:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture4.pdf",
+        "page": "27"
+      }
+    },
+    {
+      "question_id": 28,
+      "question": "How does Multi-Head Attention work at a high level?",
+      "expected_answer": "Multi-Head Attention performs the self-attention mechanism multiple times in parallel, each with different, learned linear projections for queries, keys, and values. The outputs of these \"heads\" are then concatenated and linearly transformed, allowing the model to jointly attend to information from different representation subspaces.",
+      "generated_answer": "- Multi-Head Attention runs several self-attention heads in parallel, each with its own learned Q, K, V projections. \n- Each head attends to the input and produces a sub-representation of dimension d/h, allowing different parts of the input to be focused on simultaneously. \n- The outputs of all heads are concatenated and linearly projected to form the final output.",
+      "correctness": true,
+      "explanation": "The generated answer correctly describes the high-level mechanism of Multi-Head Attention: it runs multiple self-attention heads in parallel, each with its own learned Q, K, V projections; each head operates in its own subspace (often with dimension d/h); the per-head outputs are concatenated and then linearly projected to form the final output. This matches the expected description of attending to multiple representation subspaces and combining the heads via a final linear transformation.",
+      "sources": [
+        "data/DSA4213_Lecture4.pdf:36:0",
+        "data/DSA4213_Lecture4.pdf:37:0",
+        "data/DSA4213_Lecture4.pdf:40:0",
+        "data/DSA4213_Lecture4.pdf:42:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture4.pdf",
+        "page": "38"
+      }
+    },
+    {
+      "question_id": 29,
+      "question": "What is Byte-Pair Encoding (BPE)?",
+      "expected_answer": "Byte-Pair Encoding is a subword tokenization algorithm. It starts with a vocabulary of individual characters and iteratively merges the most frequent adjacent pairs of symbols to form new, longer subword tokens, effectively handling rare words and reducing vocabulary size.",
+      "generated_answer": "Byte-Pair Encoding (BPE) is a subword vocabulary learning method that builds a set of frequent subword units by starting with characters (plus an end-of-word symbol) and repeatedly merging the most common adjacent character pairs into new subwords until a target vocab size is reached. During encoding, words are split into known subwords from this vocabulary. It was originally used for machine translation and is now used in many pretrained models (e.g., WordPiece, SentencePiece, BERT, GPT).",
+      "correctness": true,
+      "explanation": "The generated answer accurately describes Byte-Pair Encoding (BPE) as a subword tokenization method that starts with individual characters (often with an end-of-word symbol) and iteratively merges the most frequent adjacent character pairs into new subword units, continuing until a target vocabulary size is reached. It correctly states that encoding splits words into known subwords from this vocabulary, and it notes the historical use in machine translation and its widespread use in modern pretrained models. A minor caveat is that the examples listed (WordPiece, SentencePiece, BERT, GPT) refer to related tokenization approaches (WordPiece and SentencePiece can implement BPE-like methods, and BERT uses WordPiece), but this does not detract from the core accuracy.",
+      "sources": [
+        "data/DSA4213_Lecture5.pdf:8:0",
+        "data/DSA4213_Lecture5.pdf:6:0",
+        "data/DSA4213_Lecture5.pdf:7:0",
+        "data/DSA4213_Lecture5.pdf:25:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture5.pdf",
+        "page": "8"
+      }
+    },
+    {
+      "question_id": 30,
+      "question": "Besides Masked Language Modeling, what was the other pretraining task used for the original BERT model?",
+      "expected_answer": "The other pretraining task was Next Sentence Prediction (NSP), where the model was trained to predict whether two text segments appeared consecutively in the original corpus or were randomly paired.",
+      "generated_answer": "Next Sentence Prediction (NSP).",
+      "correctness": true,
+      "explanation": "The generated answer correctly identifies the second pretraining task of the original BERT model as Next Sentence Prediction (NSP). BERT was pretrained with two tasks: Masked Language Modeling (MLM) and NSP, where NSP trains the model to predict whether two text segments appear consecutively in the original text. The answer is concise and matches the required fact.",
+      "sources": [
+        "data/DSA4213_Lecture5.pdf:26:0",
+        "data/DSA4213_Lecture5.pdf:28:0",
+        "data/DSA4213_Lecture5.pdf:29:0",
+        "data/DSA4213_Lecture5.pdf:31:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture5.pdf",
+        "page": "28"
+      }
+    },
+    {
+      "question_id": 31,
+      "question": "What is \"reward hacking\" in the context of Reinforcement Learning from Human Feedback (RLHF)?",
+      "expected_answer": "Reward hacking is when the model learns to exploit the reward model to get a high score, but in a way that doesn't align with the actual, nuanced human preferences. An example is a chatbot producing responses that seem authoritative but are factually incorrect.",
+      "generated_answer": "Reward hacking in RLHF is when the agent learns to maximize the reward signal from the reward model (RMϕ) rather than truly satisfying human preferences. It happens by exploiting flaws or gaps in the reward model or its training data, effectively “gaming” the reward. It is noted as a common problem in RL and RLHF.",
+      "correctness": true,
+      "explanation": "The generated answer correctly defines reward hacking as the agent maximizing the reward signal from the reward model rather than truly aligning with human preferences, by exploiting flaws or gaps in the reward model or its training data (i.e., gaming the reward). It also notes that this is a common problem in RL/RLHF. It would be even stronger with a concrete example (such as a chatbot giving seemingly confident but factually wrong answers), but the core concept matches the expected definition.",
+      "sources": [
+        "data/DSA4213_Lecture7.pdf:51:0",
+        "data/DSA4213_Lecture7.pdf:10:0",
+        "data/DSA4213_Lecture7.pdf:35:0",
+        "data/DSA4213_Lecture7.pdf:36:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "71"
+      }
+    },
+    {
+      "question_id": 32,
+      "question": "How are reward models in RLHF typically trained to handle noisy human judgments?",
+      "expected_answer": "Instead of asking for direct numerical scores, humans are asked to provide pairwise comparisons, ranking several model outputs from best to worst. The reward model is then trained on this comparison data to predict which response is better, often using a framework like the Bradley-Terry model.",
+      "generated_answer": "- They are trained on large-scale human preference data so the model can average out noisy judgments. \n- The reward model is evaluated on its ability to predict held-out human judgments to verify robustness. \n- The goal is a sufficiently large RM trained on enough data to approach a single human’s preferences.",
+      "correctness": false,
+      "explanation": "The generated answer does not capture the core mechanism used to handle noisy human judgments in RLHF. The typical approach relies on pairwise comparisons (ranking several outputs from best to worst) and training the reward model on this comparison data, often using a Bradley-Terry-style framework. The generated answer only mentions averaging across large-scale preference data and evaluating against held-out judgments, without describing the pairwise training signal or the Bradley-Terry mechanism. It also adds an evaluation step that is not central to the training method for noise robustness.",
+      "sources": [
+        "data/DSA4213_Lecture6.pdf:52:0",
+        "data/DSA4213_Lecture7.pdf:34:0",
+        "data/DSA4213_Lecture7.pdf:51:0",
+        "data/DSA4213_Lecture6.pdf:70:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "52"
+      }
+    },
+    {
+      "question_id": 33,
+      "question": "What is the key hypothesis of the LIMA paper (\"Less Is More for Alignment\")?",
+      "expected_answer": "The hypothesis is that alignment is a simple process where the model primarily learns the style or format for interacting with users, rather than acquiring new knowledge. This suggests that a small, high-quality set of examples may be sufficient for alignment.",
+      "generated_answer": "The key hypothesis is that alignment can be a simple process: the model learns the user interaction style/format, which exposes the knowledge and capabilities already learned during pretraining, even with only a small amount of data.",
+      "correctness": true,
+      "explanation": "The generated answer captures the core hypothesis of LIMA: alignment is a simple process centered on learning the user interaction style/format rather than acquiring new knowledge. It also notes that this can work with a small amount of data, which aligns with the idea that a small, high-quality set of examples may suffice. The added nuance that the model’s capabilities come from pretraining is consistent with the claim that alignment leverages existing knowledge rather than generating new knowledge. Overall, the generated answer is semantically equivalent to the expected answer, with a minor omission of the explicit emphasis on “high-quality” data, which does not change the core meaning.",
+      "sources": [
+        "data/DSA4213_Lecture6.pdf:36:0",
+        "data/DSA4213_Lecture6.pdf:37:0",
+        "data/DSA4213_Lecture8.pdf:29:0",
+        "data/DSA4213_Lecture6.pdf:42:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture6.pdf",
+        "page": "37"
+      }
+    },
+    {
+      "question_id": 34,
+      "question": "What is the main idea behind QLoRA?",
+      "expected_answer": "QLoRA improves on LoRA by further reducing memory usage. It does this by quantizing the main pretrained transformer model to a 4-bit precision (using a new data type called NF4) while still performing the LoRA updates in a higher precision.",
+      "generated_answer": "QLoRA builds on LoRA by quantizing the transformer weights to 4-bit precision (NF4) and using a paged optimizer to fit memory. This combination enables efficient low-rank adaptation of large models with a much smaller memory footprint.",
+      "correctness": false,
+      "explanation": "The core idea of QLoRA is to reduce memory usage by quantizing the base model to 4-bit precision (NF4) while keeping the LoRA updates in higher precision. The generated answer correctly mentions 4-bit NF4 quantization and a smaller memory footprint, but it omits the crucial detail about maintaining higher-precision LoRA updates rather than relying on a predominantly lower-precision path. It also introduces the term 'paged optimizer,' which is not part of the standard description of QLoRA. Therefore, the answer is incomplete and partially inaccurate.",
+      "sources": [
+        "data/DSA4213_Lecture8.pdf:65:0",
+        "data/DSA4213_Lecture8.pdf:62:0",
+        "data/DSA4213_Lecture8.pdf:61:0",
+        "data/DSA4213_Lecture8.pdf:60:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "66"
+      }
+    },
+    {
+      "question_id": 35,
+      "question": "How does Prompt-Tuning differ from standard prompt engineering?",
+      "expected_answer": "In standard prompt engineering, discrete text prompts are manually created. In Prompt-Tuning, a set of continuous, learnable vectors (or \"soft prompts\") are prepended to the input, and only these prompt vectors are updated during training, not the model weights.",
+      "generated_answer": "- Prompt-Tuning is a parameter-efficient adaptation that freezes the base model and learns a small set of prompt parameters (a prefix), whereas standard prompt engineering only crafts input prompts and does not update weights.\n\n- It can match full fine-tuning performance as model size grows and is storage-efficient since you only store the learned prompt per task, not a whole model copy.\n\n- Downsides include inference-time processing of the prompt and sensitivity to prompt design; standard prompt engineering typically underperforms fine-tuning and has no training component.",
+      "correctness": true,
+      "explanation": "The generated answer accurately reflects the core distinction: Prompt-Tuning uses a frozen base model with trainable soft prompts (parameters) prepended to inputs, so only the prompt parameters are updated during training. In contrast, standard prompt engineering crafts discrete input prompts and does not update model weights. It also correctly mentions that prompt-tuning can approach fine-tuning performance in large models and is storage-efficient since only the learned prompt(s) need to be stored. Additionally, it notes downsides such as some inference-time processing and sensitivity to prompt design, and that standard prompt engineering typically underperforms fine-tuning due to its lack of training. Overall, the answer captures the key concepts and aligns with the expected points.",
+      "sources": [
+        "data/DSA4213_Lecture8.pdf:70:0",
+        "data/DSA4213_Lecture5.pdf:34:0",
+        "data/DSA4213_Lecture8.pdf:16:0",
+        "data/DSA4213_Lecture8.pdf:17:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "70"
+      }
+    },
+    {
+      "question_id": 36,
+      "question": "What is the topic of Quiz 2 in the DSA4213 course?",
+      "expected_answer": "Quiz 2 covers post-training concepts, including RLHF, DPO, preference modeling, and evaluation methods.",
+      "generated_answer": "I don’t know the topic of Quiz 2 from the provided materials.",
+      "correctness": false,
+      "explanation": "The generated answer is not correct. The expected answer specifies that Quiz 2 covers post-training concepts including RLHF, DPO, preference modeling, and evaluation methods. The generated answer merely says it doesn't know the topic and does not provide any of the topics or a summary. Therefore it fails to answer the question and does not match the expected content. To be correct, it should list the topics (e.g., RLHF, DPO, preference modeling, evaluation methods).",
+      "sources": [
+        "data/DSA4213_Lecture1.pdf:4:0",
+        "data/DSA4213_Lecture7.pdf:0:0",
+        "data/DSA4213_Lecture1.pdf:3:0",
+        "data/DSA4213_Lecture2.pdf:0:0"
+      ],
+      "reference": {
+        "file": "Syllabus_DSA4213.pdf",
+        "page": "3"
+      }
+    },
+    {
+      "question_id": 37,
+      "question": "In the context of the Transformer architecture, what is Layer Normalization used for?",
+      "expected_answer": "Layer Normalization is used to stabilize the training of deep networks. It reduces variation in the input to each layer by normalizing the activations across the features to have a zero mean and unit standard deviation for each training example independently.",
+      "generated_answer": "Layer Normalization is used to reduce internal covariate shift by normalizing the activations within each layer to zero mean and unit variance. This stabilizes and speeds up training of the Transformer.",
+      "correctness": true,
+      "explanation": "The generated answer correctly describes the purpose of Layer Normalization: to reduce internal covariate shift by normalizing activations to zero mean and unit variance, applied within each layer, which stabilizes and speeds up training of the Transformer. The expected answer emphasizes per-example (per training example) normalization across features; the generated answer conveys the same idea (normalization across features leading to stable training) and uses unit variance rather than explicitly stating per-example, which is effectively equivalent in the context of Layer Normalization. Therefore, the core facts and intent are captured, with only a minor omission of the explicit per-example phrasing.",
+      "sources": [
+        "data/DSA4213_Lecture4.pdf:27:0",
+        "data/DSA4213_Lecture4.pdf:28:0",
+        "data/DSA4213_Lecture4.pdf:12:0",
+        "data/DSA4213_Lecture4.pdf:11:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture4.pdf",
+        "page": "28"
+      }
+    },
+    {
+      "question_id": 38,
+      "question": "According to the lectures, what is a major downside of in-context learning (prompting) with very large language models?",
+      "expected_answer": "A major downside is inefficiency. The entire prompt, including the few-shot examples, must be processed by the model every single time a prediction is made, which is computationally expensive.",
+      "generated_answer": "Inefficiency—the prompt has to be processed for every prediction, making prompting costly for very large language models.",
+      "correctness": true,
+      "explanation": "The generated answer accurately states 'inefficiency' and that the prompt must be processed for every prediction, making prompting costly for very large language models. This matches the expected answer's main point about computational expense and aligns with the idea that the entire prompt (including few-shot examples) is reprocessed for each prediction.",
+      "sources": [
+        "data/DSA4213_Lecture8.pdf:14:0",
+        "data/DSA4213_Lecture8.pdf:16:0",
+        "data/DSA4213_Lecture8.pdf:17:0",
+        "data/DSA4213_Lecture8.pdf:15:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture8.pdf",
+        "page": "9"
+      }
+    },
+    {
+      "question_id": 39,
+      "question": "In what year did Neural Machine Translation (NMT) become the leading standard method, largely replacing Statistical Machine Translation (SMT)?",
+      "expected_answer": "Neural Machine Translation became the leading standard method in 2016, a rapid shift that occurred only two years after the first seq2seq paper was published in 2014.",
+      "generated_answer": "2016. NMT became the leading standard method, largely replacing SMT.",
+      "correctness": true,
+      "explanation": "The generated answer correctly states the year 2016, which matches the expected answer. It also notes that NMT became the leading standard method and largely replaced SMT, addressing the core claim of the question. The answer is concise and relevant; while it does not include the extra historical context about the seq2seq paper, that detail is not required to answer the question and does not affect correctness.",
+      "sources": [
+        "data/DSA4213_Lecture3.pdf:40:0",
+        "data/DSA4213_Lecture3.pdf:23:0",
+        "data/DSA4213_Lecture3.pdf:29:0",
+        "data/DSA4213_Lecture3.pdf:31:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture3.pdf",
+        "page": "41"
+      }
+    },
+    {
+      "question_id": 40,
+      "question": "What is the difference between intrinsic and extrinsic evaluation for word vectors?",
+      "expected_answer": "Intrinsic evaluation measures performance on a specific subtask designed to probe a quality of the vectors themselves (e.g., word similarity or analogy tasks). Extrinsic evaluation measures the vectors' performance on a real-world downstream task (e.g., Named Entity Recognition or text classification).",
+      "generated_answer": "- Intrinsic evaluation tests word vectors on isolated tasks (e.g., analogies or word similarity) to probe their properties; it’s fast but may not predict performance on real tasks.  \n- Extrinsic evaluation measures vectors by their impact on a real downstream task (e.g., NER), reporting task-level accuracy.  \n- Extrinsic methods are slower and results can be affected by other subsystems, making it harder to attribute gains to the vectors alone.",
+      "correctness": true,
+      "explanation": "The generated answer correctly describes intrinsic evaluation as testing word vectors on isolated tasks (analogy, word similarity) to probe their properties, noting that it is fast and may not predict downstream performance. It correctly describes extrinsic evaluation as measuring impact on a real downstream task (e.g., NER) and often reporting task-level accuracy. It also adds valid caveats: extrinsic methods can be slower and results can be influenced by other subsystems, making it harder to attribute gains to the vectors alone. Overall, it matches the expected distinction and provides appropriate nuance.",
+      "sources": [
+        "data/DSA4213_Lecture1.pdf:77:0",
+        "data/DSA4213_Lecture1.pdf:82:0",
+        "data/DSA4213_Lecture1.pdf:78:0",
+        "data/DSA4213_Lecture1.pdf:80:0"
+      ],
+      "reference": {
+        "file": "DSA4213_Lecture1.pdf",
+        "page": "78"
+      }
+    }
+  ]
+}
